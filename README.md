@@ -1,5 +1,7 @@
 # ShortLink 短链接系统
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.shortlink&left_text=Visitors&logo=github)](#访客统计)
+
 ## 项目简介
 
 基于 Spring Cloud 微服务架构的短链接生成与访问统计系统。用户可以把长网址压缩成 `nurl.ink` 域名下的短码，系统记录每一次跳转的 PV / UV / UIP、地区、浏览器、操作系统、设备类型、网络类型等维度数据，并在 Vue3 控制台里以图表形式呈现。
@@ -199,3 +201,14 @@ npm run dev          # Vite dev server
 9. **前端遗留 Vite 模板 README**：`console-vue/README.md` 仍是 `npm create vue` 的默认文档；同时存在 `package-lock.json` 与 `pnpm-lock.yaml` 两套锁文件，包管理器不统一。
 10. **配置重复**：`admin`、`project`、`aggregation` 各有一份 `application.yaml`，`shardingsphere-config-dev/prod.yaml` 在三个模块里各复制了一份，内容大量重叠，改一处容易漏改；`aggregation` 中的 `aggregation.remote-url` 指向自身（`http://127.0.0.1:${server.port}`），意味着聚合模式下 Feign 调用会绕回本进程，调试时容易误判链路。
 11. **两个模块打不出可执行 jar**：只有 `admin` 与 `gateway` 的 pom 里声明了 `spring-boot-maven-plugin` 和 `finalName`；`project`、`aggregation` 完全没有 `<build>` 段，`mvn package` 产出的是普通 jar，`java -jar` 会报 "no main manifest attribute"，本地只能靠 IDE 运行启动类。
+
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
